@@ -1,0 +1,33 @@
+    :root { --bg:#0b0a1c; --card:rgba(255,255,255,.05); --border:rgba(255,255,255,.1); --text:#f5f4ff; --muted:#9e9ac7; --x:#22d3ee; --o:#f472b6; --a:#8b5cf6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI",system-ui,sans-serif; background:radial-gradient(900px 600px at 0% 0%,rgba(34,211,238,.15),transparent 60%),radial-gradient(900px 600px at 100% 100%,rgba(244,114,182,.15),transparent 60%),var(--bg); color:var(--text); min-height:100vh; display:grid; place-items:center; padding:24px; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+    @keyframes drawX { from{stroke-dashoffset:100} to{stroke-dashoffset:0} }
+    @keyframes drawO { from{stroke-dashoffset:200} to{stroke-dashoffset:0} }
+    @keyframes win { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+    @keyframes shine { 0%{left:-100%} 100%{left:150%} }
+    .card { width:100%; max-width:420px; padding:30px; border-radius:28px; background:var(--card); border:1px solid var(--border); backdrop-filter:blur(16px); box-shadow:0 30px 60px rgba(0,0,0,.45); text-align:center; animation:fadeUp .6s ease both; }
+    h1 { font-size:1.7rem; background:linear-gradient(90deg,var(--x),var(--o)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .status { margin:12px 0 18px; font-size:1.05rem; min-height:1.5em; color:var(--muted); }
+    .status b { color:var(--text); }
+    .board { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 auto 20px; max-width:330px; }
+    .cell { aspect-ratio:1; border-radius:18px; border:1px solid var(--border); background:rgba(0,0,0,.25); cursor:pointer; display:grid; place-items:center; transition:transform .2s, background .25s, border-color .25s; position:relative; }
+    .cell:hover:not(:disabled) { background:rgba(255,255,255,.08); transform:translateY(-3px); }
+    .cell:disabled { cursor:default; }
+    .cell svg { width:60%; height:60%; overflow:visible; }
+    .cell.x path { stroke:var(--x); stroke-width:12; fill:none; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:0; animation:drawX .35s ease both; filter:drop-shadow(0 0 10px rgba(34,211,238,.6)); }
+    .cell.o circle { stroke:var(--o); stroke-width:12; fill:none; stroke-dasharray:200; stroke-dashoffset:0; animation:drawO .45s ease both; filter:drop-shadow(0 0 10px rgba(244,114,182,.6)); }
+    .cell.win { border-color:#facc15; background:rgba(250,204,21,.12); animation:win .8s ease infinite; }
+    .scores { display:flex; justify-content:space-around; margin-bottom:18px; }
+    .score { flex:1; padding:10px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid var(--border); }
+    .score small { color:var(--muted); display:block; font-size:.78rem; }
+    .score b { font-size:1.4rem; font-variant-numeric:tabular-nums; }
+    .score.x b { color:var(--x); } .score.o b { color:var(--o); }
+    .btn { position:relative; overflow:hidden; padding:12px 24px; border:none; border-radius:999px; color:#fff; font:inherit; font-weight:600; cursor:pointer; background:linear-gradient(135deg,var(--a),var(--o)); box-shadow:0 12px 26px rgba(139,92,246,.35); transition:transform .2s; }
+    .btn::after { content:""; position:absolute; top:0; left:-100%; width:50%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent); }
+    .btn:hover { transform:translateY(-2px); }
+    .btn:hover::after { animation:shine .8s; }
+    .mode { display:flex; gap:8px; justify-content:center; margin-bottom:16px; }
+    .mode button { border:1px solid var(--border); background:none; color:var(--muted); padding:7px 14px; border-radius:999px; font:inherit; font-size:.85rem; cursor:pointer; transition:.25s; }
+    .mode button.on { color:#fff; border-color:var(--a); background:rgba(139,92,246,.15); }
+  
